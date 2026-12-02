@@ -1245,6 +1245,16 @@ const RESUME = {
         "Designed a stratified survey (proportional allocation to n = 63, non-response allowance, design weights, finite population correction).",
         "Detected 4 planted data-quality problems with rule-based checks across every row and documented each correction.",
         "Used Spearman and Wilcoxon rank-sum tests after normality was rejected: GenAI use linked to perceived effectiveness (ρ = 0.527, p < 0.001)."] },
+    { panel: "stats", title: "U.S. Disposable Income: ARDL Cointegration Analysis (ETW2510)", tech: ["R", "Time series", "ARDL", "Cointegration", "Unit root tests", "HAC standard errors", "Econometrics"], when: "2026.5 – 2026.6", team: "Group of 4",
+      points: [
+        "Asked what drives U.S. disposable income using quarterly FRED data (1951–2025, n = 297): ADF and Phillips-Perron unit-root tests found a mix of I(0) and I(1) series with no I(2), so an ARDL bounds test was valid.",
+        "To test for a long-run relationship on the same data, an AIC-selected ARDL(3,3,0,3,4) gave a bounds F-statistic of 6.40 against a 5% upper critical value of 4.85; GDP was the only significant long-run driver (a 1% rise lifts disposable income 0.68%, p = 0.0043) and government transfers acted as a short-run stabiliser.",
+        "To check the inference was reliable, Breusch-Godfrey tests found serial correlation (p ≈ 0.005 at order 3), so inference uses HAC (Newey-West) standard errors; RESET and CUSUM found no misspecification or instability, and the limits (endogeneity of consumption, no structural-break treatment) are stated."] },
+    { panel: "stats", title: "E-Wallet Continuance: PLS-SEM Survey Study (ETW2420)", tech: ["PLS-SEM", "Survey design", "Mediation", "Moderation", "Bootstrapping", "Research ethics"], when: "2026.10 – 2026.11", team: "Group of 5",
+      points: [
+        "To test whether trust explains how perceived security affects e-wallet continuance, modelled five reflective constructs on 110 simulated responses (ethics approval to survey students was not obtained, so this demonstrates a PLS-SEM workflow and does not describe real users).",
+        "To check the constructs were measured reliably on the simulated data, ran the measurement-model criteria: all were met, and one weak item (loading 0.544) was examined and retained.",
+        "Testing mediation and moderation on the simulated data with bootstrapping at the 5% level: security, usefulness and trust each had a positive path to continuance intention (β = 0.288, 0.361, 0.304); trust partially mediated security (indirect effect 0.158) and privacy concern strengthened the trust–continuance link (β = 0.203)."] },
   ],
   education: [
     { card: true, title: "Monash University", role: "Bachelor of Business and Commerce (Econometrics) + Bachelor of Computer Science (Algorithms)",
@@ -1257,7 +1267,7 @@ const RESUME = {
   skills: [
     { group: "Programming", items: ["C++", "Java", "TypeScript / JavaScript", "Python", "R", "Haskell"] },
     { group: "Frameworks & libraries", items: ["RxJS", "JUnit", "SplashKit", "libcurl"] },
-    { group: "Quantitative methods", items: ["OLS & logistic regression", "Hypothesis testing", "Monte Carlo simulation", "CAPM / WACC valuation", "Event studies"] },
+    { group: "Quantitative methods", items: ["OLS & logistic regression", "Hypothesis testing", "Monte Carlo simulation", "CAPM / WACC valuation", "Event studies", "Time-series modelling (ARDL)", "PLS-SEM"] },
     { group: "Engineering", items: ["REST & LLM API integration", "Unit testing with stubs", "Functional-reactive programming", "Git / GitHub / GitLab", "Vite", "Excel"] },
     { group: "Tools & IDEs", items: ["IntelliJ IDEA", "VS Code", "Cursor", "PyCharm", "Claude", "Google Flow", "DatAnalysis Premium"] },
   ],
@@ -2071,7 +2081,8 @@ const SYN = [
   ["git", "github", "gitlab", "version control"],
   ["survey", "questionnaire", "sampling", "stratified"],
   ["risk", "market risk", "beta", "leverage", "volatility", "overfitting"],
-  ["time series", "time-series", "stock-index", "returns", "event study"],
+  ["time series", "time-series", "stock-index", "returns", "event study", "ardl", "cointegration", "unit root", "autocorrelation", "newey-west", "hac"],
+  ["sem", "pls-sem", "structural equation", "mediation", "moderation", "bootstrapping", "construct", "survey modelling"],
 ];
 const STOPWORDS = new Set("a an and or the of in on with for to i my me is are be using use used experience skills skill knowledge ability able strong".split(" "));
 const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
