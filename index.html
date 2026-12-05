@@ -1280,10 +1280,9 @@ const RESUME = {
       link: ["Verify certificate", "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6b13ab0b927347bdafbce865_1796457807211_completion_certificate.pdf"],
       tech: ["Data analysis", "Data visualisation", "Tableau", "Microsoft Excel", "Business analysis", "Forensic technology"],
       points: [
-        "Data analysis: for Daikibo, a manufacturer with 4 factories (Meiyo, Seiko, Berlin, Shenzhen), built a Tableau dashboard over 160,704 telemetry messages from 36 machines (9 device types × 4 factories, each monitored for one day) to find which location had the most breakdowns and which device types failed most there.",
-        "Found Seiko's laser welder was unhealthy for about 8 of its 24 monitored hours (48 status messages), the worst downtime of any device, ahead of Shenzhen's laser cutter (~6.5 h, 39 messages).",
-        "Estimated downtime with an \"Unhealthy\" calculated field (each unhealthy status message = 10 minutes, the reporting interval) and linked the factory and device-type charts with a dashboard filter action, so clicking a factory drills down to its failing devices.",
-        "Forensic technology: classified 37 factory-role pay-equality scores in Excel as Fair, Unfair or Highly Discriminative (19 / 11 / 7); the 7 highly discriminative roles clustered in management and executive levels at Meiyo and Seiko, with inequality growing with seniority."] },
+        "Data analysis: built a Tableau dashboard from a manufacturer's machine telemetry to find which factory had the most downtime and which machines caused it.",
+        "Found Seiko's laser welder was the worst (~8 of 24 monitored hours unhealthy), using a dashboard that drills down from factory to device type.",
+        "Forensic technology: classified 37 pay-equality scores in Excel; the most discriminative gaps were in management and executive roles."] },
   ],
   education: [
     { card: true, title: "Monash University", role: "Bachelor of Business and Commerce (Econometrics) + Bachelor of Computer Science (Algorithms)",
