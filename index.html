@@ -920,14 +920,14 @@
         </button>
 
         <!-- certificate: a small framed certificate with a ribbon seal -->
-        <button class="item" data-key="cert" style="left:63%;top:87.5%;width:23%;--r:-2deg" aria-label="Certificate">
+        <button class="item" data-key="cert" style="left:63%;top:87.5%;width:23%;--r:-2deg" aria-label="Certificates">
           <span class="pin"></span>
           <svg viewBox="0 0 60 38">
             <rect x="1" y="1" width="58" height="36" rx="1.5" fill="#fffaf0"/>
             <rect x="3.5" y="3.5" width="53" height="31" fill="none" stroke="#86bc25" stroke-width="1"/>
-            <text x="30" y="11" text-anchor="middle" font-size="6.5" font-family="Caveat, cursive" font-weight="700" fill="#3b3320">certificate</text>
-            <text x="30" y="17" text-anchor="middle" font-size="3.4" font-family="Arial, sans-serif" font-weight="700" fill="#1f2430">Data Analytics Job Simulation</text>
-            <text x="30" y="21.5" text-anchor="middle" font-size="2.8" font-family="Arial, sans-serif" fill="#6b7080">Deloitte Australia · Forage</text>
+            <text x="30" y="11" text-anchor="middle" font-size="6.5" font-family="Caveat, cursive" font-weight="700" fill="#3b3320">certificates</text>
+            <text x="30" y="17" text-anchor="middle" font-size="3.4" font-family="Arial, sans-serif" font-weight="700" fill="#1f2430">2 Job Simulations</text>
+            <text x="30" y="21.5" text-anchor="middle" font-size="2.6" font-family="Arial, sans-serif" fill="#6b7080">Bank of America · Deloitte · Forage</text>
             <rect x="8" y="27" width="16" height=".8" fill="#9aa0ab"/><rect x="8" y="30" width="11" height=".8" fill="#c3c7cf"/>
             <g class="seal"><path d="M44 29 l-2.2 7 2.6-1.4 1.4 2.4 1-6.5 M48 29 l2.2 7-2.6-1.4-1.4 2.4-1-6.5" fill="#86bc25"/>
             <circle cx="46" cy="27.5" r="4.2" fill="#e0b43c"/><circle cx="46" cy="27.5" r="3" fill="none" stroke="#fff6d6" stroke-width=".6"/>
@@ -1049,7 +1049,7 @@ const PROFILE = {
      algorithmic rigour with {{quant|statistical modelling}}.`,
     `I've shipped {{code|software projects}}, run {{stats|econometric studies}},
      and gained {{work|internship experience}}.`,
-    `Everything I work with is in my {{skills|toolkit}}, backed by a {{cert|certificate}}, and I speak {{langs|four languages}}.
+    `Everything I work with is in my {{skills|toolkit}}, backed by {{cert|two certificates}}, and I speak {{langs|four languages}}.
      The code lives on {{github|GitHub}}; the full picture is in my {{resume|resume}}.`,
     `{{email|Email me}} or connect on {{linkedin|LinkedIn}}.
      Curious how I got here? Step into {{story|my story}}.`,
@@ -1283,6 +1283,13 @@ const RESUME = {
         "Data analysis: built a Tableau dashboard from a manufacturer's machine telemetry to find which factory had the most downtime and which machines caused it.",
         "Found Seiko's laser welder was the worst (~8 of 24 monitored hours unhealthy), using a dashboard that drills down from factory to device type.",
         "Forensic technology: classified 37 pay-equality scores in Excel; the most discriminative gaps were in management and executive roles."] },
+    { panel: "cert", title: "Bank of America: Global Markets Sales and Trading Analyst Job Simulation", role: "Issued by Forage · Enrolment verification code 6b13e15fd20019c55762c3c6", when: "2026.12",
+      link: ["Verify certificate", "https://www.theforage.com/completion-certificates/fMCqmt8qR4G85Puue/rKCBL7y5yKgzDGZmR_fMCqmt8qR4G85Puue_6b13ab0b927347bdafbce865_1796633114974_completion_certificate.pdf"],
+      tech: ["Market analysis", "Data analysis", "Asset allocation", "Investment products", "Business process improvement", "Process mapping"],
+      points: [
+        "Market analysis: to advise a client holding technology and healthcare stocks whether to rebalance, analysed seven weeks of sector returns and VIX data; technology's weekly volatility (standard deviation 1.18 points) was about four times healthcare's (0.29), so I recommended trimming the technology-heavy growth overweight in two stages.",
+        "Investment products: for a client seeking sustainable growth in emerging markets, reviewed its U.S. large-cap-heavy allocation and proposed at least 10% in green ETFs and ESG funds plus up to 8% in emerging-market bonds, phased in over 3 to 6 months.",
+        "Business process improvement: to find why a trading firm's trade execution was slow and error-prone, mapped its four manual steps; data entry and validation took 35 of 90 minutes per trade and drove a 12% reconciliation error rate, so I proposed automated trade capture and rules-based reconciliation."] },
   ],
   education: [
     { card: true, title: "Monash University", role: "Bachelor of Business and Commerce (Econometrics) + Bachelor of Computer Science (Algorithms)",
@@ -1297,7 +1304,8 @@ const RESUME = {
     { group: "Frameworks & libraries", items: ["RxJS", "JUnit", "SplashKit", "libcurl"] },
     { group: "Quantitative methods", items: ["OLS & logistic regression", "Hypothesis testing", "Monte Carlo simulation", "CAPM / WACC valuation", "Event studies", "Time-series modelling (ARDL)", "PLS-SEM"] },
     { group: "Engineering", items: ["REST & LLM API integration", "Unit testing with stubs", "Functional-reactive programming", "Git / GitHub / GitLab", "Vite", "Microsoft Excel"] },
-    { group: "Data & analytics", items: ["Data analysis", "Data visualisation", "Tableau", "Business analysis", "Forensic technology"] },
+    { group: "Data & analytics", items: ["Data analysis", "Data visualisation", "Tableau", "Business analysis", "Forensic technology", "Business process improvement", "Process mapping"] },
+    { group: "Markets & finance", items: ["Market analysis", "Asset allocation", "Investment products"] },
     { group: "Tools & IDEs", items: ["IntelliJ IDEA", "VS Code", "Cursor", "PyCharm", "Claude", "Google Flow", "DatAnalysis Premium"] },
   ],
   languages: ["English", "Mandarin", "Malay", "Cantonese"],
@@ -1942,7 +1950,7 @@ const BOARD_CAPS = {
   langs: ["Postcard", "four languages"],
   email: ["Envelope", "email me"],
   linkedin: ["Business card", "LinkedIn"],
-  cert: ["Certificate", "Deloitte data analytics"],
+  cert: ["Certificates", "two job simulations"],
 };
 // red string between pins that belong together
 const LINKS = [["story", "code"], ["story", "stats"], ["story", "work"], ["story", "uni"], ["skills", "code"], ["skills", "stats"],
@@ -2097,7 +2105,7 @@ const SYN = [
   ["unit testing", "unit test", "junit", "stubbed", "software testing", "tdd", "test-driven"],
   ["javascript", "js", "typescript", "ts"],
   ["c++", "cpp", "c++17"],
-  ["finance", "financial", "valuation", "capm", "wacc", "cost of capital", "dividend", "event study", "beta", "leverage", "corporate finance", "asx"],
+  ["finance", "financial", "valuation", "capm", "wacc", "cost of capital", "dividend", "event study", "beta", "leverage", "corporate finance", "asx", "investment"],
   ["econometrics", "econometric", "regression", "economics"],
   ["data cleaning", "cleaning", "imputation", "mice", "missing values", "data quality", "data wrangling"],
   ["functional programming", "functional", "haskell", "rxjs", "reactive", "pure functions", "monad"],
@@ -2111,6 +2119,12 @@ const SYN = [
   ["business analysis", "business analyst", "business intelligence"],
   ["forensic", "forensic technology", "forensics", "forensic accounting", "pay equity", "pay equality", "pay-equality", "equal pay", "discriminative", "fairness"],
   ["certificate", "certification", "certified", "credential", "forage", "deloitte", "job simulation"],
+  ["bank of america", "bofa"],
+  ["market analysis", "market insight", "market data", "market trends", "sector returns", "vix", "volatility", "global markets"],
+  ["asset allocation", "rebalancing", "rebalance", "overweight", "underweight", "portfolio allocation"],
+  ["investment products", "financial products", "etf", "esg", "bond", "fixed income"],
+  ["business process improvement", "process improvement", "process mapping", "process analysis", "mapped", "automation", "automated", "reconciliation", "bottleneck"],
+  ["sales and trading", "sales & trading", "trading firm", "trade execution", "global markets"],
   ["frontend", "front-end", "front end", "svg", "dom", "browser", "web", "ui"],
   ["full-stack", "full stack", "backend", "back-end", "frontend"],
   ["teamwork", "team", "distributed", "coordinating", "collaboration", "group"],
