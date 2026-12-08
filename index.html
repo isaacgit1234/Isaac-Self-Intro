@@ -1238,6 +1238,13 @@ const RESUME = {
         "Designed and shipped a single-page interactive portfolio in vanilla HTML, CSS and JavaScript on GitHub Pages, directing AI-assisted development (Claude Code) from concept to deployment.",
         "Built an evidence search over structured resume data: synonym expansion and whole-word matching return the projects behind each skill with highlighted proof lines, and flag skills with no evidence.",
         "Animated a side-scrolling life timeline in SVG with requestAnimationFrame (parallax, day-to-night sky, clickable milestones), and integrated the iTunes Search REST API for music previews."] },
+    { panel: "code", title: "Lettuce Eat (AI Meal Planner)",
+      tech: ["Next.js", "React", "TypeScript", "Full-stack", "LLM integration", "ILMU API", "Supabase", "Vercel", "User testing", "Hackathon", "AI-assisted development", "Claude Code"], when: "2026.12", team: "Team of 4",
+      link: ["View on GitHub", "https://github.com/isaacgit1234/Lettuce-Eat-Healthy"],
+      points: [
+        "Built the core loop (pantry, allergy profile, AI meal planner) of a web app that turns the food a user has into allergy-safe meal plans, our team's ILMUcode “Jom Bina” 2026 hackathon entry, using the ILMU LLM API, Next.js and TypeScript with Claude Code.",
+        "Enforced allergy and diet safety in code, not just the prompt: every AI answer (plans, swaps, translations) passes an allergen filter that reads English, Malay and Chinese ingredient names, while a backup planner covers AI failures, timeouts and broken JSON.",
+        "Collected feedback on the live core loop in a mall user test (2 users), then built the AI photo meal logging and monthly meal calendar one user asked for, plus password accounts on Supabase with cloud sync and a login gate so each user's records stay private."] },
     { panel: "stats", title: "ASX Mining Firm: Cost of Capital, Leverage & Dividend Event Study", tech: ["Excel", "CAPM", "WACC", "Valuation", "Corporate finance", "Event study"], when: "2025.5",
       points: [
         "Four-part valuation and governance study of an ASX-listed miner, including ownership concentration (top-20 held 55.15%) and CEO pay benchmarking.",
@@ -1301,9 +1308,9 @@ const RESUME = {
   ],
   skills: [
     { group: "Programming", items: ["C++", "Java", "TypeScript / JavaScript", "Python", "R", "Haskell"] },
-    { group: "Frameworks & libraries", items: ["RxJS", "JUnit", "SplashKit", "libcurl"] },
+    { group: "Frameworks & libraries", items: ["RxJS", "JUnit", "SplashKit", "libcurl", "Next.js", "React"] },
     { group: "Quantitative methods", items: ["OLS & logistic regression", "Hypothesis testing", "Monte Carlo simulation", "CAPM / WACC valuation", "Event studies", "Time-series modelling (ARDL)", "PLS-SEM"] },
-    { group: "Engineering", items: ["REST & LLM API integration", "Unit testing with stubs", "Functional-reactive programming", "Git / GitHub / GitLab", "Vite", "Microsoft Excel"] },
+    { group: "Engineering", items: ["REST & LLM API integration", "Unit testing with stubs", "Functional-reactive programming", "Git / GitHub / GitLab", "Vite", "Supabase", "Vercel", "User testing", "Microsoft Excel"] },
     { group: "Data & analytics", items: ["Data analysis", "Data visualisation", "Tableau", "Business analysis", "Forensic technology", "Business process improvement", "Process mapping"] },
     { group: "Markets & finance", items: ["Market analysis", "Asset allocation", "Investment products"] },
     { group: "Tools & IDEs", items: ["IntelliJ IDEA", "VS Code", "Cursor", "PyCharm", "Claude", "Google Flow", "DatAnalysis Premium"] },
@@ -2101,7 +2108,7 @@ const SYN = [
   ["regression", "ols", "logistic", "poisson", "linear model", "least squares"],
   ["statistics", "statistical", "stats", "hypothesis", "t-test", "t-tests", "inference", "spearman", "wilcoxon", "sampling", "significance"],
   ["api", "rest", "rest api", "json", "libcurl", "http", "api integration"],
-  ["llm", "deepseek", "genai", "generative ai", "artificial intelligence", "large language model"],
+  ["llm", "deepseek", "ilmu", "genai", "generative ai", "artificial intelligence", "large language model"],
   ["unit testing", "unit test", "junit", "stubbed", "software testing", "tdd", "test-driven"],
   ["javascript", "js", "typescript", "ts"],
   ["c++", "cpp", "c++17"],
@@ -2135,6 +2142,11 @@ const SYN = [
   ["risk", "market risk", "beta", "leverage", "volatility", "overfitting"],
   ["time series", "time-series", "stock-index", "returns", "event study", "ardl", "cointegration", "unit root", "autocorrelation", "newey-west", "hac"],
   ["sem", "pls-sem", "structural equation", "mediation", "moderation", "bootstrapping", "construct", "survey modelling"],
+  ["next.js", "nextjs", "react", "react.js"],
+  ["supabase", "authentication", "auth", "login", "cloud sync", "database", "postgres", "postgresql"],
+  ["i18n", "internationalisation", "internationalization", "localisation", "localization", "multilingual", "translation"],
+  ["user testing", "user test", "usability testing", "user research", "user feedback"],
+  ["hackathon", "hackathons"],
 ];
 const STOPWORDS = new Set("a an and or the of in on with for to i my me is are be using use used experience skills skill knowledge ability able strong".split(" "));
 const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
