@@ -584,6 +584,7 @@
   .sheet ul.pts { margin: 6px 0 2px; padding-left: 18px; }
   .sheet ul.pts li { border: 0; padding: 0; margin: 3px 0; font-size: 14.5px; line-height: 1.5; }
   .sheet ul.cards li small { color: #6b6355; }
+  .sheet ul.cards > li.focus { border-color: var(--ink); box-shadow: 0 0 0 4px #f2c94c88; }
   .sheet a.more { display: inline-block; margin-top: 4px; font: 700 14px "Fredoka", sans-serif; color: var(--ink); }
   .uni-chip img { background: #fff; border-radius: 3px; padding: 1px; }
 
@@ -1225,7 +1226,7 @@ const RESUME = {
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const tags = (list) => list.map(t => `<span class="chip">${esc(t)}</span>`).join("");
-const itemCard = (it) => `<li><b>${esc(it.title)}</b> <small>· ${it.where ? it.where + " · " : ""}${it.when}${it.team ? " · " + it.team : ""}</small>
+const itemCard = (it) => `<li data-item="${esc(it.title).replace(/"/g, "&quot;")}"><b>${esc(it.title)}</b> <small>· ${it.where ? it.where + " · " : ""}${it.when}${it.team ? " · " + it.team : ""}</small>
   ${it.role ? `<br><i>${esc(it.role)}</i>` : ""}<br>${tags(it.tech)}
   <ul class="pts">${it.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
   ${it.link ? `<a class="more" href="${it.link[1]}" target="_blank" rel="noopener">${it.link[0]} ↗</a>` : ""}</li>`;
@@ -1817,7 +1818,7 @@ $("#uniChip")?.addEventListener("click", openBadge);
       `<li><a href="${p.url}" target="_blank" rel="noopener"><b>${p.title}</b><small>${p.date || ""}</small>${p.blurb ? `<span>${p.blurb}</span>` : ""}</a></li>`).join("")}</ul></div>` : ""}`;
 })();
 $("#uniChip")?.addEventListener("mouseenter", () => { if (mode === "home") target = STOPS.find(s => s.art === "uni").x; });
-function openInfo(key) {
+function openInfo(key, focus) {
   const c = CHIPS[key], p = c.panel;
   sheet.innerHTML = `
     <header><div class="icon">${p.icon}</div>
@@ -1828,6 +1829,12 @@ function openInfo(key) {
   sheet.querySelector(".x").onclick = () => panel.close();
   panel.addEventListener("close", () => sheet.style.borderTop = "", { once: true });
   panel.showModal();
+  sheet.scrollTop = 0;
+  const hit = focus && [...sheet.querySelectorAll("li[data-item]")].find(li => li.dataset.item === focus);
+  if (hit) {
+    hit.classList.add("focus");
+    requestAnimationFrame(() => { sheet.scrollTop += hit.getBoundingClientRect().top - sheet.getBoundingClientRect().top - 12; });
+  }
 }
 document.querySelectorAll("[data-chip]").forEach(b => {
   const c = CHIPS[b.dataset.chip];
@@ -2035,7 +2042,7 @@ function renderResults(q) {
   const card = (e) => {
     const s = SECTIONS[e.sec], it = e.it;
     const pts = (e.pts.length ? e.pts : it.points.slice(0, 1)).slice(0, 3);
-    const open = it.card ? `<button data-open-card>Show student card</button>` : `<button data-open="${it.panel}">Open full details</button>`;
+    const open = it.card ? `<button data-open-card>Show student card</button>` : `<button data-open="${it.panel}" data-focus="${esc(it.title).replace(/"/g, "&quot;")}">Open full details</button>`;
     return `<article class="hit" style="--c:${s.color}">
       <div class="hit-top"><span class="sec">${s.label}</span><b>${esc(it.title)}</b><small>${it.when}${it.team ? " · " + it.team : ""}</small></div>
       ${it.role ? `<div class="role">${highlight(it.role, r.terms)}</div>` : ""}
@@ -2065,7 +2072,7 @@ function renderResults(q) {
     ...(r.listed.length ? ["skills"] : []),
     ...(r.langs.length ? ["langs"] : []),
   ]);
-  box.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openInfo(b.dataset.open));
+  box.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openInfo(b.dataset.open, b.dataset.focus));
   box.querySelector("[data-open-card]")?.addEventListener("click", openBadge);
 }
 const qInput = $("#q");
