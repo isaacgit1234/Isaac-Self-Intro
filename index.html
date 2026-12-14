@@ -1281,6 +1281,12 @@ const RESUME = {
         "To test whether trust explains how perceived security affects e-wallet continuance, modelled five reflective constructs on 110 simulated responses (ethics approval to survey students was not obtained, so this demonstrates a PLS-SEM workflow and does not describe real users).",
         "To check the constructs were measured reliably on the simulated data, ran the measurement-model criteria: all were met, and one weak item (loading 0.544) was examined and retained.",
         "Testing mediation and moderation on the simulated data with bootstrapping at the 5% level: security, usefulness and trust each had a positive path to continuance intention (β = 0.288, 0.361, 0.304); trust partially mediated security (indirect effect 0.158) and privacy concern strengthened the trust–continuance link (β = 0.203)."] },
+    { panel: "stats", title: "Robust Newsvendor Ordering under Censored Demand",
+      tech: ["Python", "NumPy", "SciPy", "Matplotlib", "Linear programming", "Robust optimisation", "Partial identification", "Censored data", "Inventory optimisation", "Simulation"], when: "2026.12",
+      points: [
+        "Quantified the bias that stock-outs create in sales data (censored demand): in a simulation of 1,000 days of Poisson demand (mean 60) with a fixed order of 60 units, 495 days sold out, so average recorded sales (56.8) understated actual mean demand (59.9) by 3.1 units per day.",
+        "Formulated the order decision as a max-min linear program in Python (SciPy): sales below the sell-out level fix each demand probability, but sold-out days fix only their total share (demand is partially identified), so the LP finds the worst-case expected profit over every distribution that fits the data (demand capped at 120 units) and picks the order that maximises it.",
+        "Compared order rules on the same simulated data: the naive rule (the newsvendor critical ratio of 5/7 applied to recorded sales) ordered 60 units, while the robust LP ordered 77 and raised the worst-case expected profit from 104.74 to 129.64 per day. Measured the price of robustness under the true Poisson demand: the robust order earned an expected 145.64 per day, below the naive order (158.40) and the best order of 64 units (161.37)."] },
   ],
   certificates: [
     { panel: "cert", title: "Deloitte Australia: Data Analytics Job Simulation", role: "Issued by Forage · Enrolment verification code 6b13af7f927347bdafbd6fed", when: "2026.12",
@@ -1308,8 +1314,8 @@ const RESUME = {
   ],
   skills: [
     { group: "Programming", items: ["C++", "Java", "TypeScript / JavaScript", "Python", "R", "Haskell"] },
-    { group: "Frameworks & libraries", items: ["RxJS", "JUnit", "SplashKit", "libcurl", "Next.js", "React"] },
-    { group: "Quantitative methods", items: ["OLS & logistic regression", "Hypothesis testing", "Monte Carlo simulation", "CAPM / WACC valuation", "Event studies", "Time-series modelling (ARDL)", "PLS-SEM"] },
+    { group: "Frameworks & libraries", items: ["RxJS", "JUnit", "SplashKit", "libcurl", "Next.js", "React", "NumPy", "SciPy", "Matplotlib"] },
+    { group: "Quantitative methods", items: ["OLS & logistic regression", "Hypothesis testing", "Monte Carlo simulation", "CAPM / WACC valuation", "Event studies", "Time-series modelling (ARDL)", "PLS-SEM", "Linear programming", "Robust optimisation"] },
     { group: "Engineering", items: ["REST & LLM API integration", "Unit testing with stubs", "Functional-reactive programming", "Git / GitHub / GitLab", "Vite", "Supabase", "Vercel", "User testing", "Microsoft Excel"] },
     { group: "Data & analytics", items: ["Data analysis", "Data visualisation", "Tableau", "Business analysis", "Forensic technology", "Business process improvement", "Process mapping"] },
     { group: "Markets & finance", items: ["Market analysis", "Asset allocation", "Investment products"] },
@@ -1335,14 +1341,14 @@ const CHIPS = {
       <li><b>Roles I'm looking for now</b><br>Internships in <b>software engineering</b>, <b>data / analytics</b>
           and <b>data science</b>, especially where good engineering and sound analysis go together.</li>
       <li><b>What I bring</b><br>Full-stack and systems projects in C++, Java, TypeScript and Haskell; REST and LLM API
-          integration; unit testing; plus regression, hypothesis testing, Monte Carlo simulation and valuation in R and Excel.</li>
+          integration; unit testing; plus regression, hypothesis testing, Monte Carlo simulation and valuation in R and Excel, and linear programming in Python.</li>
       <li><b>Longer term</b><br>I'd like to grow toward roles where both halves meet, such as quantitative or
           risk engineering, by first getting strong as an engineer and analyst.</li>
     </ul>` } },
 
   code: { color: "#2f8f5b", icon: I.code, stop: "The workshop: projects", panel: { icon: "🛠️", title: "Software projects", kicker: "Built from scratch", html: listOf("code") } },
 
-  stats: { color: "#1f8a9b", icon: I.bars, panel: { icon: "📊", title: "Econometric studies", kicker: "Valuation, regression and inference", html: listOf("stats") } },
+  stats: { color: "#1f8a9b", icon: I.bars, panel: { icon: "📊", title: "Econometric studies", kicker: "Valuation, regression, inference and optimisation", html: listOf("stats") } },
 
   work: { color: "#4057c9", icon: I.case, panel: { icon: "💼", title: "Internship experience", kicker: "Where I've worked", html: listOf("work") } },
 
@@ -2105,7 +2111,7 @@ document.fonts?.ready.then(layoutBoard);
 /* --- recruiter search: what I claim + the evidence for it ----------------- */
 // Related words, so "stats" finds regression work and "API" finds the REST projects.
 const SYN = [
-  ["regression", "ols", "logistic", "poisson", "linear model", "least squares"],
+  ["regression", "ols", "logistic", "poisson regression", "linear model", "least squares"],
   ["statistics", "statistical", "stats", "hypothesis", "t-test", "t-tests", "inference", "spearman", "wilcoxon", "sampling", "significance"],
   ["api", "rest", "rest api", "json", "libcurl", "http", "api integration"],
   ["llm", "deepseek", "ilmu", "genai", "generative ai", "artificial intelligence", "large language model"],
@@ -2122,7 +2128,7 @@ const SYN = [
   ["simulation", "monte carlo", "simulate", "simulating", "simulations"],
   ["excel", "spreadsheet", "microsoft excel"],
   ["data analysis", "data analytics", "analytics", "data analyst", "analysis"],
-  ["data visualisation", "data visualization", "visualisation", "visualization", "dashboard", "tableau", "calculated field", "filter action", "drill-down", "drill down", "drills down", "telemetry"],
+  ["data visualisation", "data visualization", "visualisation", "visualization", "dashboard", "tableau", "calculated field", "filter action", "drill-down", "drill down", "drills down", "telemetry", "matplotlib"],
   ["business analysis", "business analyst", "business intelligence"],
   ["forensic", "forensic technology", "forensics", "forensic accounting", "pay equity", "pay equality", "pay-equality", "equal pay", "discriminative", "fairness"],
   ["certificate", "certification", "certified", "credential", "forage", "deloitte", "job simulation"],
@@ -2147,6 +2153,9 @@ const SYN = [
   ["i18n", "internationalisation", "internationalization", "localisation", "localization", "multilingual", "translation"],
   ["user testing", "user test", "usability testing", "user research", "user feedback"],
   ["hackathon", "hackathons"],
+  ["python", "numpy", "scipy", "matplotlib"],
+  ["linear programming", "linear program", "lp", "linprog", "optimisation", "optimization", "robust optimisation", "robust optimization", "max-min", "maximin", "minimax", "operations research"],
+  ["inventory", "newsvendor", "supply chain", "stock-out", "stockout", "sold out", "sold-out", "censored", "censoring", "censored data", "censored demand", "partial identification", "partially identified"],
 ];
 const STOPWORDS = new Set("a an and or the of in on with for to i my me is are be using use used experience skills skill knowledge ability able strong".split(" "));
 const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
