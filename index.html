@@ -1283,6 +1283,7 @@ const RESUME = {
         "Testing mediation and moderation on the simulated data with bootstrapping at the 5% level: security, usefulness and trust each had a positive path to continuance intention (β = 0.288, 0.361, 0.304); trust partially mediated security (indirect effect 0.158) and privacy concern strengthened the trust–continuance link (β = 0.203)."] },
     { panel: "stats", title: "Robust Newsvendor Ordering under Censored Demand",
       tech: ["Python", "NumPy", "SciPy", "Matplotlib", "Linear programming", "Robust optimisation", "Partial identification", "Censored data", "Inventory optimisation", "Simulation"], when: "2026.12",
+      link: ["View on GitHub", "https://github.com/isaacgit1234/Censored_Demand_Newsvendor_LP"],
       points: [
         "Quantified the bias that stock-outs create in sales data (censored demand): in a simulation of 1,000 days of Poisson demand (mean 60) with a fixed order of 60 units, 495 days sold out, so average recorded sales (56.8) understated actual mean demand (59.9) by 3.1 units per day.",
         "Formulated the order decision as a max-min linear program in Python (SciPy): sales below the sell-out level fix each demand probability, but sold-out days fix only their total share (demand is partially identified), so the LP finds the worst-case expected profit over every distribution that fits the data (demand capped at 120 units) and picks the order that maximises it.",
