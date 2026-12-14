@@ -598,7 +598,7 @@
   .sheet ul.pts { margin: 6px 0 2px; padding-left: 18px; }
   .sheet ul.pts li { border: 0; padding: 0; margin: 3px 0; font-size: 14.5px; line-height: 1.5; }
   .sheet ul.cards li small { color: #6b6355; }
-  .sheet ul.cards > li.focus { border-color: var(--ink); box-shadow: 0 0 0 4px #f2c94c88; }
+  .sheet ul.cards > li.focus { border-color: var(--ink); box-shadow: 0 0 0 4px #f2c94c88; outline: none; }
   .sheet a.more { display: inline-block; margin-top: 4px; font: 700 14px "Fredoka", sans-serif; color: var(--ink); }
   .uni-chip img { background: #fff; border-radius: 3px; padding: 1px; }
 
@@ -1938,7 +1938,17 @@ function openInfo(key, focus) {
   const hit = focus && [...sheet.querySelectorAll("li[data-item]")].find(li => li.dataset.item === focus);
   if (hit) {
     hit.classList.add("focus");
-    requestAnimationFrame(() => { sheet.scrollTop += hit.getBoundingClientRect().top - sheet.getBoundingClientRect().top - 12; });
+    hit.tabIndex = -1;
+    // The sheet pops in with a scale() animation, so divide by the current scale to get real scroll pixels.
+    const go = () => {
+      const sr = sheet.getBoundingClientRect(), k = sr.height / sheet.offsetHeight || 1;
+      sheet.scrollTop += (hit.getBoundingClientRect().top - sr.top) / k - 12;
+    };
+    // iOS Safari scrolls to the dialog's first button after showModal(); move focus to the card and re-apply the scroll once the pop-in ends.
+    hit.focus({ preventScroll: true });
+    requestAnimationFrame(go);
+    sheet.addEventListener("animationend", go, { once: true });
+    setTimeout(go, 450);
   }
 }
 document.querySelectorAll("[data-chip]").forEach(b => {
