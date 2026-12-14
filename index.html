@@ -1325,6 +1325,12 @@ const RESUME = {
   ],
   languages: ["English", "Mandarin", "Malay", "Cantonese"],
 };
+// Newest first everywhere: by end date, then start date ("2026.10 – 2026.11" → end 2026.11, start 2026.10).
+const ym = (d) => { const [y, m] = d.split("."); return +y * 12 + +m; };
+const recency = (it) => { const d = it.when.split("–").map(x => ym(x.trim())); return [d[d.length - 1], d[0]]; };
+const byNewest = (a, b) => { const [ea, sa] = recency(a), [eb, sb] = recency(b); return eb - ea || sb - sa; };
+for (const sec of ["experience", "projects", "certificates"]) RESUME[sec]?.sort(byNewest);
+
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const tags = (list) => list.map(t => `<span class="chip">${esc(t)}</span>`).join("");
@@ -2212,7 +2218,7 @@ function searchResume(q) {
     const score = tagHits.length * 5 + (titleHit ? 3 : 0) + pts.length * 2;
     if (score) evidence.push({ sec, it, tagHits, pts, score });
   }
-  evidence.sort((a, b) => b.score - a.score);
+  evidence.sort((a, b) => byNewest(a.it, b.it) || b.score - a.score);
   const listed = RESUME.skills.map(g => ({ g, items: g.items.filter(s => hits(s, terms)) })).filter(x => x.items.length);
   const langs = RESUME.languages.filter(l => hits(l, terms));
   return { terms, evidence, listed, langs };
